@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pizza Pets: Statistics Pizzeria</title>
+<meta name="claude:search" content="Game edukasi statistika bertema restoran pizza dengan karakter hewan lucu. Pemain melayani pelanggan, menjawab soal mean, median, modus, dan kuartil untuk mendapat topping, lalu mengembangkan restoran. Mirip game simulasi restoran mobile yang imut dan berwarna cerah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#bfe6ff;--bg2:#fff3c4;--card:#fff;--tx:#23305a;--blue:#2f7de1;--red:#e8433f;--yel:#ffcf33;--pas:#ffe1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16264a;--bg2:#2b2a4a;--card:#26325c;--tx:#f2f5ff;--pas:#3b3560}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh}
+.scr{display:none;max-width:980px;margin:auto;padding:12px}.scr.on{display:block}
+.card{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 5px 0 rgba(47,125,225,.25);margin:10px 0;border:3px solid #fff}
+h1,h2,h3{margin:.3em 0}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:18px;padding:11px 18px;margin:4px;cursor:pointer;background:var(--yel);color:#7a1f1c;box-shadow:0 4px 0 #d9a400;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a400}
+button.b{background:var(--blue);color:#fff;box-shadow:0 4px 0 #1b56a8}button.r{background:var(--red);color:#fff;box-shadow:0 4px 0 #a02320}button.g{background:#e8eefc;color:var(--tx);box-shadow:0 4px 0 #b8c4e6}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;padding:10px;border-radius:14px;border:3px solid #cfe0ff;width:100%;margin:4px 0;background:var(--card);color:var(--tx)}
+.logo{font-size:clamp(30px,7vw,54px);font-weight:900;text-align:center;color:var(--red);text-shadow:3px 3px 0 var(--yel),5px 5px 0 var(--blue);line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pill{background:var(--pas);padding:6px 12px;border-radius:99px;font-weight:800}
+.bar{height:14px;background:#dfe8ff;border-radius:9px;overflow:hidden;flex:1;min-width:90px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),var(--red));transition:width .4s}
+.scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.zone{background:var(--pas);border-radius:18px;padding:8px;text-align:center;min-height:110px;position:relative;border:3px dashed #fff}
+.zone.lock{filter:grayscale(1);opacity:.55}.zone small{display:block;font-weight:800}
+.ch{font-size:44px;display:inline-block;animation:bob 2s ease-in-out infinite;position:relative}
+.ch:nth-child(2n){animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+.hat{position:absolute;top:-16px;left:8px;font-size:24px}
+.cust{font-size:64px;display:inline-block;animation:in .7s ease-out}.cust.out{animation:out .7s forwards}
+@keyframes in{from{transform:translateX(-120px);opacity:0}}@keyframes out{to{transform:translateX(140px);opacity:0}}
+.hop{animation:hop .5s 2}@keyframes hop{50%{transform:translateY(-18px) scale(1.15)}}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.deco{font-size:26px;margin:2px}
+.pizza{width:150px;height:150px;border-radius:50%;margin:8px auto;position:relative;background:radial-gradient(circle,#ffd35c 55%,#e9a43a 56% 72%,#c97d22 73%);box-shadow:0 6px 0 #a15f16}
+.pizza.bk{animation:bake .5s infinite}@keyframes bake{50%{transform:scale(1.06) rotate(4deg);filter:brightness(1.2)}}
+.tp{position:absolute;font-size:26px;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{from{transform:translateY(-120px) scale(2);opacity:0}}
+.opts button{display:block;width:100%;text-align:left;background:#fff;color:var(--tx);border:3px solid #cfe0ff;box-shadow:none}
+.opts button.ok{background:#b9f3c4;border-color:#35b755}.opts button.no{background:#ffc9c9;border-color:var(--red)}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;color:#fff;font-weight:800}
+.fl{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:30px;font-weight:900;color:var(--red);text-shadow:2px 2px 0 #fff;animation:fl 1.6s forwards;pointer-events:none;z-index:50;text-align:center}
+@keyframes fl{to{top:15%;opacity:0}}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--card);padding:10px 18px;border-radius:99px;z-index:60;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(20,30,70,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:12px}.modal.on{display:flex}
+.modal .card{max-width:640px;width:100%;max-height:88vh;overflow:auto}
+.item{display:flex;align-items:center;gap:8px;background:var(--pas);border-radius:14px;padding:6px 10px;margin:5px 0;cursor:pointer;border:3px solid transparent}.item.sel{border-color:var(--blue)}
+.math{background:#fff8d6;color:#4a3a00;border-radius:12px;padding:6px 10px;margin:6px 0;font-weight:700}
+.wide{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<div id="home" class="scr on">
+ <div class="card" style="text-align:center">
+  <div class="logo">🍕 Pizza Pets 🐾<br><small style="font-size:.5em">Statistics Pizzeria</small></div>
+  <div style="font-size:42px">🏠🐱🐰🐻🐶</div>
+  <div id="hform" style="max-width:360px;margin:auto">
+   <input id="nm" placeholder="Nama kamu" maxlength="24"><input id="kl" placeholder="Kelas (contoh: XII IPA 1)" maxlength="16">
+  </div>
+  <div id="hprog" class="pill" style="display:inline-block;margin:8px"></div><br>
+  <button class="r" onclick="goPlay()">▶ Play</button><button class="b" onclick="openMateri()">📚 Materi</button><button class="b" onclick="show('guide')">❓ Panduan</button><button class="g" onclick="show('set')">⚙️ Pengaturan</button><button class="g" onclick="openRef()">📝 Refleksi</button>
+ </div>
+</div>
+
+<div id="play" class="scr">
+ <div class="card hud"><span class="pill" id="who"></span><span class="pill" id="coin"></span><span class="pill" id="lv"></span><div class="bar"><i id="xpb" style="width:0"></i></div><button class="b" onclick="openShop()">🛒 Toko</button><button class="g" onclick="leave()">🏠</button></div>
+ <div class="card"><b id="rest"></b><div class="scene" id="scene"></div></div>
+ <div class="card" id="panel"></div>
+</div>
+
+<div id="mat" class="scr"><div class="card hud"><h2>📚 Materi</h2><button class="g" onclick="show('home')">⬅ Kembali</button></div>
+ <div class="row" id="mtabs"></div><div class="card" id="mbody"></div></div>
+
+<div id="guide" class="scr"><div class="card hud"><h2>❓ Panduan</h2><button class="g" onclick="show('home')">⬅ Kembali</button></div>
+ <div class="card"><ol style="line-height:1.9">
+ <li>🐾 <b>Terima pesanan:</b> pelanggan datang dan menunjukkan kartu pesanan berisi topping.</li>
+ <li>🧀 <b>Dapatkan topping:</b> setiap jawaban benar = 1 topping.</li>
+ <li>✍️ <b>Jawab soal:</b> pilih A–E dalam 60 detik. Salah atau waktu habis mengurangi ❤️ (3 kesempatan per pesanan). Kesempatan habis = pesanan gagal dan koin berkurang.</li>
+ <li>🔥 <b>Buat pizza:</b> setelah semua topping lengkap, tekan "Panggang", lalu pizza diberikan ke pelanggan.</li>
+ <li>🪙 <b>Koin &amp; EXP:</b> didapat dari pesanan sukses. Pelanggan spesial ⭐ memberi hadiah 2× lebih banyak.</li>
+ <li>🏗️ <b>Kembangkan restoran:</b> naik level membuka area baru (ruang makan, teras, atap).</li>
+ <li>🎀 <b>Dekorasi:</b> buka 🛒 Toko, ketuk item untuk melihat preview, beli, lalu pasang/lepas.</li>
+ </ol></div></div>
+
+<div id="set" class="scr"><div class="card hud"><h2>⚙️ Pengaturan</h2><button class="g" onclick="show('home')">⬅ Kembali</button></div>
+ <div class="card"><button id="bm" onclick="tg('m')"></button><button id="bs" onclick="tg('s')"></button><button id="bx" onclick="tg('x')"></button><hr>
+ <button class="r" id="rs" onclick="resetAll()">🗑 Hapus progres &amp; mulai dari awal</button></div></div>
+
+<div id="ref" class="scr"><div class="card hud"><h2>📝 Refleksi</h2><button class="g" onclick="show('home')">⬅ Kembali</button></div><div class="card" id="rbody"></div></div>
+
+<div class="modal" id="shop"><div class="card" id="shopc"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const KEY='pizzapets_v1';
+const D={coins:30,exp:0,lvl:1,done:0,fail:0,ben:0,tot:0,name:'',kls:'',top:['🧀','🍅','🍄'],own:[],placed:[],hat:'',ref:{},m:1,s:1};
+let S=Object.assign({},D);
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign({},D,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function flo(t){const d=document.createElement('div');d.className='fl';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));clearInterval(tmr);if(id==='home')renderHome();if(id==='set')renderSet();window.scrollTo(0,0)}
+
+/* ===== AUDIO ===== */
+let AC=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,d,ty,v,when){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;const t=c.currentTime+(when||0);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}
+function sfx(k){if(!S.s)return;({ok:()=>[660,880,1100].forEach((f,i)=>tone(f,.15,'triangle',.15,i*.09)),no:()=>[220,160].forEach((f,i)=>tone(f,.25,'sawtooth',.1,i*.15)),coin:()=>[988,1318].forEach((f,i)=>tone(f,.12,'square',.08,i*.08)),cook:()=>{for(let i=0;i<10;i++)tone(120+rnd(200),.08,'sawtooth',.05,i*.1)},pet:()=>[500,750,600].forEach((f,i)=>tone(f,.07,'square',.06,i*.06)),lvl:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.15,i*.12)),clk:()=>tone(700,.05,'square',.05)})[k]()}
+const MEL=[523,587,659,784,659,587,523,392,440,523,659,587,523,440,392,0];let mi=0;
+setInterval(()=>{if(S.m&&AC&&AC.state==='running'&&!document.hidden){const f=MEL[mi++%MEL.length];if(f)tone(f,.25,'triangle',.05)}},280);
+document.addEventListener('click',()=>ac(),{once:true});
+function tg(k){S[k]=S[k]?0:1;if(k==='x'){S.m=S.s=S.x?0:1;S.x=0;}save();renderSet()}
+function renderSet(){$('#bm').textContent=(S.m?'🎵 Musik: ON':'🔇 Musik: OFF');$('#bs').textContent=(S.s?'🔊 Efek suara: ON':'🔇 Efek suara: OFF');$('#bx').textContent=(S.m||S.s)?'🔕 Mute semua':'🔔 Aktifkan semua';$('#bx').onclick=()=>{const on=!(S.m||S.s);S.m=S.s=on?1:0;save();renderSet()};$('#rs').textContent='🗑 Hapus progres & mulai dari awal'}
+let rsT=0;function resetAll(){if(!rsT){rsT=1;$('#rs').textContent='⚠️ Yakin? Klik sekali lagi';setTimeout(()=>{rsT=0;renderSet()},3000);return}try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({},D);rsT=0;toast('Progres dihapus');show('home')}
+
+/* ===== DATA ===== */
+const TOPS=[['🧀','Keju',0],['🍅','Tomat',0],['🍄','Jamur',0],['🌭','Sosis',30],['🫒','Zaitun',40],['🫑','Paprika',50],['🍍','Nanas',60],['🍤','Udang',80]];
+const DECS=[['🏮','Lampion',20,1],['🌻','Bunga Matahari',30,1],['🎈','Balon',40,2],['🖼️','Poster Pizza',50,2],['🧶','Karpet Rajut',60,3],['🐠','Akuarium',90,4],['🎹','Piano Mini',120,5],['⛲','Air Mancur',160,7]];
+const EQ=[['🔥','Oven Turbo (+20% koin)',100,2],['💳','Kasir Emas (+25% EXP)',100,3]];
+const HATS=[['🎀','Pita Imut',40,1],['🎩','Topi Tinggi',70,2],['👑','Mahkota Chef',150,4]];
+const CUS=[['🐘','Pak Gajah','suka pizza porsi besar'],['🦒','Bu Jerapah','selalu terburu-buru'],['🐭','Si Tikus','pecinta keju'],['🐼','Nona Panda','pelanggan sabar'],['🐨','Koko Koala','sering mengantuk'],['🐸','Kak Kodok','ceria dan berisik'],['🦊','Tuan Rubah','pelanggan teliti']];
+const SPC=[['🦁','Raja Singa','memesan Pizza Kerajaan'],['🦄','Putri Unicorn','memesan Pizza Pelangi'],['🦆','Kapten Bebek','memesan Pizza Samudra']];
+/* soal: [teks, [A..E], idx benar, pembahasan, tingkat 0/1/2] */
+const Q=[
+['Rata-rata (mean) dari data 4, 6, 8, 10, 12 adalah ...',[6,7,8,9,10],2,'Jumlah = 40, banyak data = 5, mean = 40 ÷ 5 = 8.',0],
+['Mean dari 5, 7, 9, 3, 6 adalah ...',[5,6,7,8,9],1,'Jumlah = 30, n = 5, mean = 30 ÷ 5 = 6.',0],
+['Median dari 3, 9, 5, 7, 1 adalah ...',[1,3,5,7,9],2,'Urutkan: 1, 3, 5, 7, 9. Data ke-3 (tengah) = 5.',0],
+['Median dari 8, 2, 6, 4, 10, 12 adalah ...',[5,6,7,8,9],2,'Urutkan: 2, 4, 6, 8, 10, 12. n genap, median = (6 + 8) ÷ 2 = 7.',1],
+['Modus dari 2, 3, 3, 4, 5, 3, 6, 6 adalah ...',[2,3,4,5,6],1,'Angka 3 muncul 3 kali (paling sering), angka 6 muncul 2 kali.',0],
+['Modus dari 5, 7, 7, 9, 9, 9, 11 adalah ...',[5,7,9,10,11],2,'Angka 9 muncul 3 kali, paling banyak.',0],
+['Q1 dari data 2, 4, 6, 8, 10, 12, 14 adalah ...',[2,3,4,6,8],2,'n = 7, Q2 = 8. Kuartil bawah = median dari 2, 4, 6 → Q1 = 4.',1],
+['Q3 dari data 2, 4, 6, 8, 10, 12, 14 adalah ...',[10,11,12,13,14],2,'Q2 = 8. Separuh atas: 10, 12, 14 → median = 12, jadi Q3 = 12.',1],
+['Q2 dari data 3, 5, 7, 9, 11, 13, 15, 17 adalah ...',[8,9,10,11,12],2,'n = 8 (genap), Q2 = median = (9 + 11) ÷ 2 = 10.',1],
+['Q1 dari data 1, 3, 5, 7, 9, 11, 13, 15 adalah ...',[3,3.5,4,5,6],2,'n = 8, separuh bawah: 1, 3, 5, 7. Median = (3 + 5) ÷ 2 = 4.',2],
+['Mean 5 bilangan adalah 8. Jika ditambah bilangan 14, mean barunya adalah ...',[8,8.5,9,9.5,10],2,'Jumlah awal = 5 × 8 = 40. Jumlah baru = 54, n = 6, mean = 54 ÷ 6 = 9.',2],
+['Nilai 70, 80, 90, 60, 100, dan x memiliki mean 80. Nilai x adalah ...',[70,75,80,85,90],2,'Jumlah total = 6 × 80 = 480. Jumlah lima nilai = 400. x = 480 − 400 = 80.',2],
+['Nilai 6, 7, 8 berturut-turut berfrekuensi 2, 5, 3. Mean data tersebut adalah ...',[6.8,7,7.1,7.2,7.5],2,'Jumlah = 6×2 + 7×5 + 8×3 = 12 + 35 + 24 = 71. n = 10. Mean = 7,1.',2],
+['Jangkauan interkuartil (Q3 − Q1) data 2, 4, 6, 8, 10, 12, 14 adalah ...',[4,6,8,10,12],2,'Q1 = 4 dan Q3 = 12, maka Q3 − Q1 = 8.',1],
+['Data 12, 15, 15, 18, 20, 22, 25, 28. Selisih median dan modus adalah ...',[2,3,4,5,6],2,'Median = (18 + 20) ÷ 2 = 19. Modus = 15. Selisih = 19 − 15 = 4.',2]];
+const DIF=[['Mudah','#35b755'],['Sedang','#f0a500'],['Sulit','#e8433f']];
+const MAT=[
+['📊 Mean','Mean (rata-rata) adalah nilai yang diperoleh dengan membagi jumlah seluruh data dengan banyak data. Anggap kamu membagi rata semua pizza ke semua teman.','x̄ = (x₁ + x₂ + … + xₙ) ÷ n','Jumlahkan semua data, lalu bagi dengan banyaknya data.','Data: 2, 4, 6. Mean = (2+4+6) ÷ 3 = 4.','Data: 7, 8, 5, 10, 9, 6. Jumlah = 45, n = 6, mean = 45 ÷ 6 = 7,5.'],
+['📍 Median','Median adalah nilai tengah setelah data diurutkan dari terkecil ke terbesar.','n ganjil: data ke-(n+1)/2. n genap: rata-rata data ke-n/2 dan ke-(n/2 + 1).','1) Urutkan data. 2) Jika n ganjil, ambil data tengah. 3) Jika n genap, rata-ratakan dua data tengah.','Data: 9, 3, 5. Urut: 3, 5, 9. Median = 5.','Data: 12, 4, 9, 7, 15, 10. Urut: 4, 7, 9, 10, 12, 15. Dua tengah 9 dan 10, median = 9,5.'],
+['🔁 Modus','Modus adalah nilai yang paling sering muncul. Data boleh tidak punya modus atau punya lebih dari satu modus.','Modus = nilai dengan frekuensi terbesar','Hitung berapa kali tiap nilai muncul, lalu pilih yang frekuensinya paling besar.','Data: 2, 3, 3, 5. Modus = 3 (muncul 2 kali).','Data: 4, 6, 6, 7, 7, 7, 9, 9. Frekuensi: 6→2, 7→3, 9→2. Modus = 7.'],
+['✂️ Kuartil','Kuartil membagi data terurut menjadi empat bagian sama banyak. Q1 kuartil bawah, Q2 median, Q3 kuartil atas.','Q2 = median seluruh data. Q1 = median separuh bawah. Q3 = median separuh atas.','1) Urutkan data. 2) Cari Q2. 3) Pisahkan data menjadi separuh bawah dan atas (jika n ganjil, median Q2 tidak ikut dihitung). 4) Q1 = median bawah, Q3 = median atas.','Data: 1, 2, 3, 4, 5, 6, 7. Q2 = 4. Bawah: 1, 2, 3 → Q1 = 2. Atas: 5, 6, 7 → Q3 = 6.','Data: 3, 5, 6, 8, 9, 11, 12, 15. n = 8, Q2 = (8+9)÷2 = 8,5. Bawah: 3, 5, 6, 8 → Q1 = 5,5. Atas: 9, 11, 12, 15 → Q3 = 11,5. Jangkauan interkuartil = 11,5 − 5,5 = 6.']];
+function openMateri(){const t=$('#mtabs');t.innerHTML='';MAT.forEach((m,i)=>{const b=document.createElement('button');b.className='b';b.textContent=m[0];b.onclick=()=>mat(i);t.appendChild(b)});mat(0);show('mat')}
+function mat(i){const m=MAT[i];$('#mbody').innerHTML=`<h2>${m[0]}</h2><p><b>Pengertian:</b> ${m[1]}</p><div class="math wide">Rumus: ${m[2]}</div><p><b>Cara menghitung:</b> ${m[3]}</p><div class="card" style="background:var(--pas)"><b>🐣 Contoh mudah</b><br>${m[4]}</div><div class="card" style="background:var(--pas)"><b>🔥 Contoh menantang</b><br>${m[5]}</div>`}
+
+/* ===== RESTO ===== */
+const need=l=>50+30*(l-1);
+function stage(){const l=S.lvl;return l<3?'Kedai Pizza Kecil':l<5?'Pizzeria Nyaman':l<8?'Restoran Keluarga':'Restoran Besar'}
+function renderHome(){$('#nm').value=S.name;$('#kl').value=S.kls;$('#hprog').textContent=`Lv ${S.lvl} · 🪙 ${S.coins} · 🍕 ${S.done} pesanan`}
+function goPlay(){const n=$('#nm').value.trim(),k=$('#kl').value.trim();if(!n||!k){toast('Isi nama dan kelas dulu ya 🐾');return}S.name=n;S.kls=k;save();show('play');sfx('clk');next()}
+function leave(){O=null;show('home')}
+const ZN=[['👨‍🍳 Dapur',1],['💰 Kasir',1],['🍽️ Ruang Makan',3],['🌿 Teras',5],['🏙️ Atap',8]];
+function renderScene(mood){mood=mood||{};const l=S.lvl;
+ const faces={cat:mood.cat||'😺',bun:mood.bun||'🐰',bear:mood.bear||'🐻',dog:mood.dog||'🐶'};
+ const deco=S.placed.map(i=>`<span class="deco">${DECS[i][0]}</span>`).join('');
+ const z=ZN.map((n,i)=>{const op=l>=n[1];let c='';
+  if(i===0)c=`<span class="ch ${mood.cls||''}"><span class="hat">${S.hat}</span>${faces.cat}</span><span class="ch">${faces.bear}</span><span class="ch">${hasEq(0)?'🔥':'🍳'}</span>`;
+  if(i===1)c=`<span class="ch">${faces.bun}</span><span class="ch">${hasEq(1)?'💳':'🧾'}</span>`;
+  if(i===2)c=`<span class="ch">${faces.dog}</span>🪑🪑`;
+  if(i===3)c='🌳⛱️🪴';if(i===4)c='🌇🎪✨';
+  return `<div class="zone ${op?'':'lock'}"><small>${n[0]}${op?'':' 🔒 Lv'+n[1]}</small>${op?c:'❓'}</div>`}).join('');
+ $('#scene').innerHTML=z+`<div class="zone"><small>🚪 Pelanggan</small>${O?`<span class="cust ${mood.out?'out':''}">${mood.cf||O.c[0]}</span><div><b>${O.c[1]}</b>${O.sp?' ⭐':''}</div>`:''}</div><div class="zone"><small>🎀 Dekorasi</small>${deco||'<i>kosong</i>'}</div>`;
+ $('#rest').textContent=stage()}
+function hasEq(i){return S.own.includes('e'+i)}
+function hud(){$('#who').textContent=`🐾 ${S.name} · ${S.kls}`;$('#coin').textContent='🪙 '+S.coins;$('#lv').textContent='Lv '+S.lvl;$('#xpb').style.width=Math.min(100,S.exp/need(S.lvl)*100)+'%'}
+
+/* ===== ORDER FLOW ===== */
+let O=null,tmr=0,pool=[],curQ=null,left=60;
+function next(){clearInterval(tmr);const sp=Math.random()<.25;const c=sp?SPC[rnd(SPC.length)]:CUS[rnd(CUS.length)];
+ const n=sp?3+rnd(2):2+rnd(2);let pl=shuf(S.top),w=[];for(let i=0;i<n;i++)w.push(pl[i%pl.length]);
+ O={c,sp,want:w,got:[],life:3,phase:'q'};hud();renderScene();sfx('pet');
+ flo(sp?'⭐ Pelanggan spesial!':'🔔 Pelanggan datang');askQ()}
+function pizzaHTML(bk){const p=O.got.map((t,i)=>{const a=i*2.4+.5,r=38;return `<span class="tp" style="left:${68+Math.cos(a)*r}px;top:${66+Math.sin(a)*r}px">${t}</span>`}).join('');return `<div class="pizza ${bk?'bk':''}">${p}</div>`}
+function orderHTML(){return `<div class="hud"><div><b>📋 ${O.sp?'⭐ ':''}Pesanan ${O.c[1]}</b> <small>(${O.c[2]})</small><div style="font-size:28px">${O.want.map((t,i)=>i<O.got.length?`<span title="sudah">✅${t}</span>`:`<span style="opacity:.5">⬜${t}</span>`).join(' ')}</div></div><div style="font-size:28px">${'❤️'.repeat(O.life)}${'🖤'.repeat(3-O.life)}</div></div>`}
+function askQ(){if(!pool.length)pool=shuf(Q.map((_,i)=>i));curQ=Q[pool.pop()];O.phase='q';left=60;
+ const tg=DIF[curQ[4]];const opts=shuf(curQ[1].map((t,i)=>[t,i]));curQ.shown=opts;
+ $('#panel').innerHTML=orderHTML()+pizzaHTML()+`<div class="hud"><span class="tag" style="background:${tg[1]}">${tg[0]}</span><span class="pill" id="tm">⏱ 60</span></div><p style="font-size:1.1em;font-weight:800">${curQ[0]}</p><div class="opts">${opts.map((o,i)=>`<button onclick="ans(${i})">${'ABCDE'[i]}. ${String(o[0]).replace('.',',')}</button>`).join('')}</div>`;
+ clearInterval(tmr);tmr=setInterval(()=>{left--;const e=$('#tm');if(e)e.textContent='⏱ '+left;if(left<=0){clearInterval(tmr);ans(-1)}},1000)}
+function ans(i){if(!O||O.phase!=='q')return;O.phase='f';clearInterval(tmr);const ok=i>=0&&curQ.shown[i][1]===curQ[2];
+ document.querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;if(curQ.shown[j][1]===curQ[2])b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ S.tot++;let msg,mood;
+ if(ok){S.ben++;const t=O.want[O.got.length];O.got.push(t);sfx('ok');msg=`<h3 style="color:#1f9d3d">✅ Benar! Topping ${t} didapat</h3>`;mood={cat:'😸',bun:'😻',bear:'😄',dog:'🐕',cf:'😋',cls:'hop'}}
+ else{O.life--;sfx('no');msg=`<h3 style="color:var(--red)">${i<0?'⌛ Waktu habis!':'❌ Jawaban salah'} Kesempatan tersisa: ${O.life}</h3>`;mood={cat:'😿',bun:'🙀',bear:'😟',dog:'🐶',cf:'😠',cls:'shake'}}
+ save();renderScene(mood);
+ const done=O.got.length===O.want.length;let btn;
+ if(ok&&done)btn='<button class="r" onclick="bake()">🔥 Panggang Pizza!</button>';else if(!ok&&O.life<=0)btn='<button class="r" onclick="failO()">Lanjut</button>';else btn='<button class="b" onclick="askQ()">Soal berikutnya ➜</button>';
+ const el=document.createElement('div');el.innerHTML=`${msg}<div class="math">💡 Pembahasan: ${curQ[3]}</div>${btn}`;$('#panel').appendChild(el);
+ const h=$('#panel').querySelector('.pizza');if(h)h.outerHTML=pizzaHTML();$('#panel').firstChild.outerHTML=orderHTML()}
+function bake(){O.phase='b';sfx('cook');$('#panel').innerHTML=orderHTML()+pizzaHTML(1)+'<h3 style="text-align:center">🔥 Sedang dipanggang… 🥵</h3>';renderScene({cat:'🤩',cls:'hop'});setTimeout(()=>{sfx('cook')},900);setTimeout(serve,2000)}
+function serve(){const n=O.want.length;let c=10*n*(O.sp?2:1),x=15*n*(O.sp?2:1);if(hasEq(0))c=Math.round(c*1.2);if(hasEq(1))x=Math.round(x*1.25);
+ S.coins+=c;S.exp+=x;S.done++;let up=false;while(S.exp>=need(S.lvl)){S.exp-=need(S.lvl);S.lvl++;up=true}
+ sfx('coin');flo(`+${c} 🪙 &nbsp; +${x} ⭐`);if(up)setTimeout(()=>{sfx('lvl');flo(`🎉 LEVEL UP! Lv ${S.lvl} 🎉<br>${S.lvl===3||S.lvl===5||S.lvl===8?'Area baru terbuka!':''}`)},900);
+ save();hud();renderScene({cf:'🥰',cat:'😸',bun:'😻',cls:'hop'});
+ $('#panel').innerHTML=`<h2 style="text-align:center">🥰 ${O.c[1]} sangat puas!</h2><div style="text-align:center">${pizzaHTML()}<p>+${c} 🪙 · +${x} ⭐ EXP</p><button class="r" onclick="goOut()">Pelanggan berikutnya ➜</button> ${S.done>=5?'<button class="b" onclick="openRef()">📝 Refleksi</button>':''}</div>`}
+function failO(){const l=Math.min(S.coins,10);S.coins-=l;S.fail++;save();hud();sfx('no');renderScene({cf:'😭',cat:'😿',bun:'😢',bear:'😞',dog:'🐶',cls:'shake'});
+ $('#panel').innerHTML=`<h2 style="text-align:center">😭 Pesanan gagal</h2><p style="text-align:center">${O.c[1]} pergi dengan kecewa. Koin −${l}. Semangat, pelanggan berikutnya menunggu!</p><div style="text-align:center"><button class="r" onclick="goOut()">Pelanggan berikutnya ➜</button></div>`}
+function goOut(){renderScene({out:1,cf:O.c[0]});setTimeout(next,600)}
+
+/* ===== SHOP ===== */
+let tab='t',sel=0;
+function openShop(){$('#shop').classList.add('on');drawShop()}
+function itemsOf(){if(tab==='t')return TOPS.map((x,i)=>({e:x[0],n:x[1]+' (topping)',p:x[2],l:1,k:x[0],own:S.top.includes(x[0])}));
+ if(tab==='d')return DECS.map((x,i)=>({e:x[0],n:x[1],p:x[2],l:x[3],k:'d'+i,own:S.own.includes('d'+i)}));
+ if(tab==='e')return EQ.map((x,i)=>({e:x[0],n:x[1],p:x[2],l:x[3],k:'e'+i,own:S.own.includes('e'+i)}));
+ return HATS.map((x,i)=>({e:x[0],n:x[1]+' (untuk chef kucing)',p:x[2],l:x[3],k:'h'+i,own:S.own.includes('h'+i)}))}
+function drawShop(){const its=itemsOf();if(sel>=its.length)sel=0;const it=its[sel];
+ const placed=tab==='d'?S.placed.includes(+it.k.slice(1)):tab==='h'?S.hat===it.e:false;
+ let act;if(!it.own)act=S.lvl<it.l?`<button disabled>🔒 Butuh Lv ${it.l}</button>`:`<button class="r" onclick="buy()">Beli 🪙 ${it.p}</button>`;
+ else if(tab==='d'||tab==='h')act=`<button class="b" onclick="place()">${placed?'Lepas':'Pasang'}</button>`;else act='<span class="pill">✔ Dimiliki / aktif</span>';
+ const pv=tab==='h'?`<span class="ch"><span class="hat">${it.e}</span>😺</span>`:`<span style="font-size:60px">${it.e}</span> <span style="font-size:40px">🪑🍕</span>`;
+ $('#shopc').innerHTML=`<div class="hud"><h2>🛒 Toko</h2><span class="pill">🪙 ${S.coins}</span><button class="g" onclick="$('#shop').classList.remove('on')">✖ Tutup</button></div>
+ <div class="row">${[['t','🧀 Topping'],['d','🎈 Dekor'],['e','🔧 Alat'],['h','👑 Kosmetik']].map(a=>`<button class="${tab===a[0]?'b':'g'}" onclick="tab='${a[0]}';sel=0;drawShop()">${a[1]}</button>`).join('')}</div>
+ <div class="card" style="background:var(--pas);text-align:center"><b>👀 Preview</b><br>${pv}<br><b>${it.n}</b><br>${act}</div>
+ ${its.map((x,i)=>`<div class="item ${i===sel?'sel':''}" onclick="sel=${i};sfx('clk');drawShop()"><span style="font-size:30px">${x.e}</span><b style="flex:1">${x.n}</b>${x.own?'✔':S.lvl<x.l?'🔒Lv'+x.l:'🪙'+x.p}</div>`).join('')}`}
+function buy(){const it=itemsOf()[sel];if(S.coins<it.p){toast('Koin kurang 🪙');sfx('no');return}S.coins-=it.p;if(tab==='t')S.top.push(it.e);else S.own.push(it.k);sfx('coin');save();hud();drawShop();toast('Berhasil dibeli!')}
+function place(){const it=itemsOf()[sel];if(tab==='d'){const i=+it.k.slice(1),j=S.placed.indexOf(i);if(j>=0)S.placed.splice(j,1);else S.placed.push(i)}else S.hat=S.hat===it.e?'':it.e;save();sfx('pet');drawShop();renderScene()}
+
+/* ===== REFLEKSI ===== */
+function openRef(){const r=S.ref;const sel=(id,l,o)=>`<label><b>${l}</b></label><select id="${id}">${['',...o].map(x=>`<option ${r[id]===x?'selected':''}>${x}</option>`).join('')}</select>`;const M=['Mean','Median','Modus','Kuartil'];
+ $('#rbody').innerHTML=`<p>Terima kasih sudah bermain, ${S.name||'Chef'}! Kamu sudah menjawab ${S.ben} soal benar dari ${S.tot}, dan melayani ${S.done} pesanan.</p>`+
+ sel('r1','Materi yang paling mudah dipahami',M)+sel('r2','Materi yang masih sulit',M)+sel('r3','Apakah kamu lebih paham statistika setelah bermain?',['Sangat paham','Cukup paham','Masih bingung'])+sel('r4','Apa yang kamu pelajari tentang cara menentukan kuartil?',['Harus mengurutkan data dulu','Q2 adalah median','Q1 dan Q3 adalah median separuh data','Belum paham'])+
+ `<label><b>Refleksi singkat</b></label><textarea id="r5" rows="4" placeholder="Tulis apa yang kamu pelajari tentang mean, median, modus, dan kuartil…">${r.r5||''}</textarea><button class="r" onclick="saveRef()">💾 Simpan refleksi</button>`;show('ref')}
+function saveRef(){['r1','r2','r3','r4','r5'].forEach(k=>S.ref[k]=$('#'+k).value);save();toast('Refleksi tersimpan ✨')}
+
+renderHome();
+</script>
+</body>
+</html>
